@@ -1,0 +1,6 @@
+- [x] Reproduce the issue
+    - Steps to reproduce:
+        - If needed, fix the local Xcode installation with `sudo xcodebuild -runFirstLaunch`
+        - Build the iOS simulator framework with `./gradlew :shared:app:linkDebugFrameworkIosSimulatorArm64`
+        - Verify the generated header at `shared/app/build/bin/iosSimulatorArm64/debugFramework/KMP.framework/Headers/KMP.h`
+- [ ] Find the cause of the issue

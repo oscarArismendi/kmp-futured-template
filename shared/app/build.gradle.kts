@@ -9,7 +9,8 @@ import dev.icerock.gradle.MRVisibility
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
-
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.library)
@@ -19,6 +20,8 @@ plugins {
     id(libs.plugins.conventions.lint.get().pluginId)
     id(libs.plugins.conventions.annotationProcessing.get().pluginId)
 }
+
+
 
 annotations {
     useKoin = true
@@ -34,6 +37,15 @@ kotlin {
         }
     }
 
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    targets.withType<KotlinNativeTarget>().configureEach {
+        compilations.named("main").configure {
+            compileTaskProvider.configure {
+                compilerOptions.freeCompilerArgs.add("-Xexport-kdoc")
+            }
+        }
+    }
+
     val xcf = XCFramework(ProjectSettings.IOS.FrameworkName)
 
     listOf(
@@ -45,7 +57,7 @@ kotlin {
             baseName = ProjectSettings.IOS.FrameworkName
             binaryOptions += "bundleId" to ProjectSettings.IOS.FrameworkBundleId
             isStatic = true
-
+            freeCompilerArgs += "-Xexport-kdoc"
             export(projects.shared.platform)
             export(projects.shared.arkitektDecompose)
             export(projects.shared.feature)
